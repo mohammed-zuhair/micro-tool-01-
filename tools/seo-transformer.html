@@ -1,243 +1,439 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEO Text Transformer | محول النصوص لـ SEO</title>
+    <title id="pageTitle">محول نصوص السيو والروابط الذكي | Text & SEO Transformer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --glass-bg: rgba(15, 23, 42, 0.7);
-            --glass-border: rgba(51, 65, 85, 0.5);
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Inter', 'sans-serif']
+                    }
+                }
+            }
         }
-        body {
-            font-family: 'Tajawal', 'Inter', sans-serif;
-            background: radial-gradient(circle at top left, #0f172a, #020617);
-            color: #f1f5f9;
-            min-height: 100vh;
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.4);
         }
         .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
             background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.3);
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
             background: #334155;
-            border-radius: 10px;
+            border-radius: 4px;
         }
-        .btn-action {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .btn-action:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
         }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="bg-slate-950 text-slate-100 font-arabic min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
 
-    <div class="max-w-4xl mx-auto">
-        <!-- Header & Lang Switch -->
-        <div class="flex justify-between items-center mb-8">
-            <a href="../index.html" class="text-slate-400 hover:text-sky-400 transition-colors flex items-center gap-2 text-sm">
-                <span>←</span> <span data-i18n="back_home">الرئيسية</span>
-            </a>
-            <button id="lang-toggle" class="glass-card px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-800 transition-all">
-                English
-            </button>
-        </div>
-
-        <!-- Main Tool Card -->
-        <div class="glass-card rounded-3xl p-6 md:p-10">
-            <header class="text-center mb-10">
-                <h1 class="text-3xl md:text-4xl font-bold text-white mb-4" data-i18n="tool_title">محول النصوص لـ SEO</h1>
-                <p class="text-slate-400" data-i18n="tool_desc">حول نصوصك إلى روابط نظيفة ووسوم ميتا احترافية في ثوانٍ.</p>
-            </header>
-
-            <div class="space-y-6">
-                <!-- Input Section -->
-                <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="input_label">النص المصدر</label>
-                    <textarea id="input-text" rows="5" class="w-full bg-slate-950/50 border border-slate-700 rounded-2xl p-4 text-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-transparent outline-none transition-all custom-scrollbar" placeholder="أدخل النص هنا..."></textarea>
-                </div>
-
-                <!-- Controls Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <button onclick="transform('slug')" class="btn-action bg-sky-600 hover:bg-sky-500 text-white py-3 rounded-xl font-semibold text-sm" data-i18n="btn_slug">رابط (Slug)</button>
-                    <button onclick="transform('clean')" class="btn-action bg-slate-700 hover:bg-slate-600 text-white py-3 rounded-xl font-semibold text-sm" data-i18n="btn_clean">تنظيف النص</button>
-                    <button onclick="transform('meta')" class="btn-action bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-semibold text-sm" data-i18n="btn_meta">وسوم الميتا</button>
-                    <button onclick="transform('case')" class="btn-action bg-slate-700 hover:bg-slate-600 text-white py-3 rounded-xl font-semibold text-sm" data-i18n="btn_case">حالة الأحرف</button>
-                </div>
-
-                <!-- Output Section -->
-                <div class="relative">
-                    <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="output_label">النتيجة</label>
-                    <textarea id="output-text" rows="5" readonly class="w-full bg-slate-950/50 border border-slate-700 rounded-2xl p-4 text-sky-400 font-mono text-sm outline-none custom-scrollbar" placeholder="النتيجة ستظهر هنا..."></textarea>
-                    <button onclick="copyToClipboard()" class="absolute bottom-4 right-4 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-xs transition-all flex items-center gap-2">
-                        <span id="copy-icon">📋</span> <span data-i18n="btn_copy">نسخ</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- SEO & FAQ Section -->
-        <section class="mt-16 space-y-12 pb-20">
-            <div class="glass-card rounded-3xl p-8">
-                <h2 class="text-2xl font-bold text-white mb-6" data-i18n="how_to_title">كيفية استخدام محول SEO؟</h2>
-                <div class="grid md:grid-cols-3 gap-6 text-slate-400 text-sm leading-relaxed">
-                    <div class="space-y-2">
-                        <div class="text-sky-500 font-bold text-lg">01.</div>
-                        <p data-i18n="step_1">أدخل النص أو العنوان الذي تريد استخدامه في موقعك.</p>
+    <!-- Top Navigation Bar -->
+    <header class="glass-panel border-b border-slate-800 sticky top-0 z-50 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="../index.html" class="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-all">
+                    <i class="fa-solid fa-arrow-right ltr:rotate-180"></i>
+                </a>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                        <i class="fa-solid fa-wand-magic-sparkles text-white text-lg"></i>
                     </div>
-                    <div class="space-y-2">
-                        <div class="text-sky-500 font-bold text-lg">02.</div>
-                        <p data-i18n="step_2">اختر نوع التحويل (رابط URL، تنظيف، أو وسوم ميتا).</p>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="text-sky-500 font-bold text-lg">03.</div>
-                        <p data-i18n="step_3">انسخ النتيجة واستخدمها مباشرة في لوحة تحكم موقعك.</p>
+                    <div>
+                        <h1 class="font-bold text-base lg:text-lg text-slate-100 leading-tight" data-i18n="headerTitle">محول نصوص السيو والروابط</h1>
+                        <p class="text-xs text-slate-400" data-i18n="headerSubtitle">SEO Text & Slug Master</p>
                     </div>
                 </div>
             </div>
+            
+            <div class="flex items-center gap-3">
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-sky-400"></i>
+                    <span id="langText">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-            <div class="glass-card rounded-3xl p-8">
-                <h2 class="text-2xl font-bold text-white mb-6" data-i18n="faq_title">الأسئلة الشائعة</h2>
-                <div class="space-y-6">
-                    <div class="border-b border-slate-800 pb-4">
-                        <h3 class="text-slate-200 font-semibold mb-2" data-i18n="faq_q1">ما هو الـ Slug وكيف يفيد الـ SEO؟</h3>
-                        <p class="text-slate-400 text-sm" data-i18n="faq_a1">الـ Slug هو الجزء الأخير من رابط URL الذي يحدد صفحتك. الروابط النظيفة التي تحتوي على كلمات مفتاحية تساعد محركات البحث على فهم محتوى الصفحة.</p>
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-8 space-y-6">
+
+        <!-- Tool Banner / Intro -->
+        <div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <h2 class="text-xl lg:text-2xl font-black text-white mb-2" data-i18n="bannerTitle">قم بتحسين نصوصك لمحركات البحث بضغطة زر</h2>
+            <p class="text-sm text-slate-400 max-w-2xl" data-i18n="bannerDesc">أداة شاملة لتنظيف النصوص، توليد روابط Slug متوافقة مع Google، استخراج الكلمات المفتاحية، وحساب الكثافة لضمان تصدر نتائج البحث.</p>
+        </div>
+
+        <!-- Two Columns Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Input Column (Left in LTR, Right in RTL) -->
+            <div class="lg:col-span-6 space-y-4">
+                <div class="glass-panel rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib text-sky-400"></i>
+                            <span data-i18n="inputLabel">النص الأصلي / المقال</span>
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <button onclick="clearText()" class="text-xs text-rose-400 hover:text-rose-300 bg-rose-500/10 px-2.5 py-1 rounded-lg border border-rose-500/20 transition-all flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span data-i18n="clearBtn">مسح</span>
+                            </button>
+                            <button onclick="loadSample()" class="text-xs text-sky-400 hover:text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/20 transition-all flex items-center gap-1">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span data-i18n="sampleBtn">نص تجريبي</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="border-b border-slate-800 pb-4">
-                        <h3 class="text-slate-200 font-semibold mb-2" data-i18n="faq_q2">هل الأداة آمنة؟</h3>
-                        <p class="text-slate-400 text-sm" data-i18n="faq_a2">نعم، جميع العمليات تتم داخل متصفحك فقط (Client-side). لا يتم إرسال أي نصوص إلى أي خادم خارجي.</p>
+                    
+                    <textarea id="sourceText" rows="10" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-slate-200 text-sm focus:outline-none focus:border-sky-500 transition-all resize-y placeholder:text-slate-600" placeholder="الصق مقالك أو النص هنا للتحليل والتحويل..." oninput="processText()"></textarea>
+
+                    <!-- Quick Options / Transformers -->
+                    <div class="space-y-3 pt-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block" data-i18n="optionsTitle">خيارات التحويل الذكي:</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <button onclick="transformText('cleanSpaces')" class="p-2.5 rounded-xl glass-card hover:border-sky-500/50 text-xs font-medium text-slate-300 text-right ltr:text-left transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-compress text-sky-400"></i>
+                                <span data-i18n="optSpaces">إزالة المسافات الزائدة</span>
+                            </button>
+                            <button onclick="transformText('removeDiacritics')" class="p-2.5 rounded-xl glass-card hover:border-sky-500/50 text-xs font-medium text-slate-300 text-right ltr:text-left transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-font text-sky-400"></i>
+                                <span data-i18n="optDiacritics">إزالة التشكيل</span>
+                            </button>
+                            <button onclick="transformText('normalizeArabic')" class="p-2.5 rounded-xl glass-card hover:border-sky-500/50 text-xs font-medium text-slate-300 text-right ltr:text-left transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-rotate text-sky-400"></i>
+                                <span data-i18n="optNormalize">توحيد الحروف (أ إ آ -> ا)</span>
+                            </button>
+                            <button onclick="transformText('upperCase')" class="p-2.5 rounded-xl glass-card hover:border-sky-500/50 text-xs font-medium text-slate-300 text-right ltr:text-left transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-up-a-z text-sky-400"></i>
+                                <span data-i18n="optUpper">حروف كبيرة (UPPER)</span>
+                            </button>
+                            <button onclick="transformText('lowerCase')" class="p-2.5 rounded-xl glass-card hover:border-sky-500/50 text-xs font-medium text-slate-300 text-right ltr:text-left transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-down-a-z text-sky-400"></i>
+                                <span data-i18n="optLower">حروف صغيرة (lower)</span>
+                            </button>
+                            <button onclick="transformText('titleCase')" class="p-2.5 rounded-xl glass-card hover:border-sky-500/50 text-xs font-medium text-slate-300 text-right ltr:text-left transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-heading text-sky-400"></i>
+                                <span data-i18n="optTitle">حرف عريض (Title Case)</span>
+                            </button>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Output & Results Column -->
+            <div class="lg:col-span-6 space-y-4">
+                
+                <!-- Slug Generator Box -->
+                <div class="glass-panel rounded-2xl p-5 space-y-3">
+                    <label class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-link text-emerald-400"></i>
+                        <span data-i18n="slugLabel">رابط السيو المقترح (URL Slug)</span>
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="slugOutput" readonly class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-emerald-400 text-xs font-mono focus:outline-none" placeholder="url-slug-example">
+                        <button onclick="copyToClipboard('slugOutput')" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                            <span data-i18n="copyBtn">نسخ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Processed Text Result -->
+                <div class="glass-panel rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-file-lines text-sky-400"></i>
+                            <span data-i18n="outputLabel">النص المحول والمنظف</span>
+                        </label>
+                        <button onclick="copyToClipboard('processedOutput')" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span data-i18n="copyBtn">نسخ النص</span>
+                        </button>
+                    </div>
+                    <textarea id="processedOutput" rows="5" readonly class="w-full bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-slate-200 text-sm focus:outline-none resize-y placeholder:text-slate-600" placeholder="النتيجة ستظهر هنا..."></textarea>
+                </div>
+
+                <!-- SEO Metrics & Stats -->
+                <div class="glass-panel rounded-2xl p-5 space-y-4">
+                    <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-indigo-400"></i>
+                        <span data-i18n="metricsTitle">إحصائيات وتحليلات السيو (SEO Metrics)</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="text-xs text-slate-400 block mb-1" data-i18n="statWords">الكلمات</span>
+                            <span id="wordCount" class="text-lg font-black text-sky-400">0</span>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="text-xs text-slate-400 block mb-1" data-i18n="statChars">الحروف</span>
+                            <span id="charCount" class="text-lg font-black text-indigo-400">0</span>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="text-xs text-slate-400 block mb-1" data-i18n="statReadTime">وقت القراءة</span>
+                            <span id="readTime" class="text-lg font-black text-emerald-400">0 د</span>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="text-xs text-slate-400 block mb-1" data-i18n="statDensity">أبرز كلمة</span>
+                            <span id="topKeyword" class="text-sm font-bold text-amber-400 truncate block">-</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SEO & How-To Section -->
+        <section class="glass-panel rounded-2xl p-6 lg:p-8 space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-sky-400"></i>
+                    <span data-i18n="faqHeading">دليل الاستخدام والأسئلة الشائعة (SEO Guide)</span>
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-300 text-sm">
+                <div class="space-y-3">
+                    <h4 class="font-bold text-sky-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span data-i18n="howToUseTitle">كيفية استخدام الأداة بفعالية؟</span>
+                    </h4>
+                    <p class="text-slate-400 leading-relaxed" data-i18n="howToUseDesc">
+                        فقط قم لصق مقالك أو النص التسويقي في الخانة المخصصة باليسار/اليمين. ستعمل الأداة فوراً على إزالة المسافات الزائدة، وتوليد رابط Slug نظيف لمحركات البحث مثل Google، بالإضافة إلى عرض عدد الكلمات ووقت القراءة المقدر بدقة فائقة.
+                    </p>
+                </div>
+                
+                <div class="space-y-3">
+                    <h4 class="font-bold text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span data-i18n="faqTitle">لماذا تحسين النصوص والروابط (Slugs) مهم للسيو؟</span>
+                    </h4>
+                    <p class="text-slate-400 leading-relaxed" data-i18n="faqDesc">
+                        الروابط القصيرة والنظيفة الخالية من الرموز الخاصة والمسافات تساهم بشكل مباشر في تحسين أرشفة موقعك في محركات البحث وتسهيل فهم محتوى الصفحة بواسطة زواحف جوجل، مما يعزز فرص ظهورك في النتائج الأولى.
+                    </p>
                 </div>
             </div>
         </section>
-    </div>
 
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel border-t border-slate-800 py-6 text-center text-xs text-slate-500 mt-12">
+        <p data-i18n="footerText">جميع الحقوق محفوظة © منصة الأدوات الذاتية المتطورة — Autonomous Micro-Tools System</p>
+    </footer>
+
+    <!-- JavaScript & Localization Engine -->
     <script>
-        const i18n = {
+        const translations = {
             ar: {
-                back_home: "الرئيسية",
-                tool_title: "محول النصوص لـ SEO",
-                tool_desc: "حول نصوصك إلى روابط نظيفة ووسوم ميتا احترافية في ثوانٍ.",
-                input_label: "النص المصدر",
-                output_label: "النتيجة",
-                btn_slug: "رابط (Slug)",
-                btn_clean: "تنظيف النص",
-                btn_meta: "وسوم الميتا",
-                btn_case: "حالة الأحرف",
-                btn_copy: "نسخ",
-                how_to_title: "كيفية استخدام محول SEO؟",
-                step_1: "أدخل النص أو العنوان الذي تريد استخدامه في موقعك.",
-                step_2: "اختر نوع التحويل (رابط URL، تنظيف، أو وسوم ميتا).",
-                step_3: "انسخ النتيجة واستخدمها مباشرة في لوحة تحكم موقعك.",
-                faq_title: "الأسئلة الشائعة",
-                faq_q1: "ما هو الـ Slug وكيف يفيد الـ SEO؟",
-                faq_a1: "الـ Slug هو الجزء الأخير من رابط URL الذي يحدد صفحتك. الروابط النظيفة التي تحتوي على كلمات مفتاحية تساعد محركات البحث على فهم محتوى الصفحة.",
-                faq_q2: "هل الأداة آمنة؟",
-                faq_a2: "نعم، جميع العمليات تتم داخل متصفحك فقط (Client-side). لا يتم إرسال أي نصوص إلى أي خادم خارجي.",
-                copy_success: "تم النسخ!",
-                copy_error: "خطأ في النسخ"
+                pageTitle: "محول نصوص السيو والروابط الذكي | Text & SEO Transformer",
+                headerTitle: "محول نصوص السيو والروابط",
+                headerSubtitle: "SEO Text & Slug Master",
+                bannerTitle: "قم بتحسين نصوصك لمحركات البحث بضغطة زر",
+                bannerDesc: "أداة شاملة لتنظيف النصوص، توليد روابط Slug متوافقة مع Google، استخراج الكلمات المفتاحية، وحساب الكثافة لضمان تصدر نتائج البحث.",
+                inputLabel: "النص الأصلي / المقال",
+                clearBtn: "مسح",
+                sampleBtn: "نص تجريبي",
+                optionsTitle: "خيارات التحويل الذكي:",
+                optSpaces: "إزالة المسافات الزائدة",
+                optDiacritics: "إزالة التشكيل",
+                optNormalize: "توحيد الحروف (أ إ آ -> ا)",
+                optUpper: "حروف كبيرة (UPPER)",
+                optLower: "حروف صغيرة (lower)",
+                optTitle: "حرف عريض (Title Case)",
+                slugLabel: "رابط السيو المقترح (URL Slug)",
+                copyBtn: "نسخ",
+                outputLabel: "النص المحول والمنظف",
+                metricsTitle: "إحصائيات وتحليلات السيو (SEO Metrics)",
+                statWords: "الكلمات",
+                statChars: "الحروف",
+                statReadTime: "وقت القراءة",
+                statDensity: "أبرز كلمة",
+                faqHeading: "دليل الاستخدام والأسئلة الشائعة (SEO Guide)",
+                howToUseTitle: "كيفية استخدام الأداة بفعالية؟",
+                howToUseDesc: "فقط قم لصق مقالك أو النص التسويقي في الخانة المخصصة. ستعمل الأداة فوراً على إزالة المسافات الزائدة، وتوليد رابط Slug نظيف لمحركات البحث مثل Google، بالإضافة إلى عرض عدد الكلمات ووقت القراءة المقدر بدقة فائقة.",
+                faqTitle: "لماذا تحسين النصوص والروابط (Slugs) مهم للسيو؟",
+                faqDesc: "الروابط القصيرة والنظيفة الخالية من الرموز الخاصة والمسافات تساهم بشكل مباشر في تحسين أرشفة موقعك في محركات البحث وتسهيل فهم محتوى الصفحة بواسطة زواحف جوجل، مما يعزز فرص ظهورك في النتائج الأولى.",
+                footerText: "جميع الحقوق محفوظة © منصة الأدوات الذاتية المتطورة — Autonomous Micro-Tools System",
+                sampleText: "تعتبر محسّنات محركات البحث (SEO) ركيزة أساسية لأي موقع إلكتروني ناجح. من خلال كتابة محتوى احترافي ونظيف، واستخدام روابط URLs قصيرة ومفهومة، يمكنك مضاعفة زيارات موقعك العضوية بكل سهولة واحترافية فائقة."
             },
             en: {
-                back_home: "Home",
-                tool_title: "SEO Text Transformer",
-                tool_desc: "Transform your text into clean slugs and professional meta tags in seconds.",
-                input_label: "Source Text",
-                output_label: "Result",
-                btn_slug: "URL Slug",
-                btn_clean: "Clean Text",
-                btn_meta: "Meta Tags",
-                btn_case: "Case Converter",
-                btn_copy: "Copy",
-                how_to_title: "How to use SEO Transformer?",
-                step_1: "Enter the text or title you want to use on your website.",
-                step_2: "Choose transformation type (Slug, Clean, or Meta).",
-                step_3: "Copy the result and use it directly in your CMS.",
-                faq_title: "FAQ",
-                faq_q1: "What is a Slug and how does it help SEO?",
-                faq_a1: "A slug is the part of a URL that identifies a specific page. Clean, keyword-rich slugs help search engines understand your content.",
-                faq_q2: "Is this tool safe?",
-                faq_a2: "Yes, all processing happens locally in your browser. No data is sent to any external server.",
-                copy_success: "Copied!",
-                copy_error: "Copy failed"
+                pageTitle: "Smart SEO Text & URL Slug Transformer",
+                headerTitle: "SEO Text & Slug Master",
+                headerSubtitle: "Clean text, generate slugs & analyze SEO metrics",
+                bannerTitle: "Optimize your text for search engines instantly",
+                bannerDesc: "An advanced tool to clean text, generate Google-friendly URL slugs, extract keywords, and calculate reading time to boost your search rankings.",
+                inputLabel: "Source Text / Article",
+                clearBtn: "Clear",
+                sampleBtn: "Sample",
+                optionsTitle: "Smart Transformation Options:",
+                optSpaces: "Remove Extra Spaces",
+                optDiacritics: "Remove Diacritics",
+                optNormalize: "Normalize Arabic Letters",
+                optUpper: "UPPERCASE",
+                optLower: "lowercase",
+                optTitle: "Title Case",
+                slugLabel: "Suggested URL Slug",
+                copyBtn: "Copy",
+                outputLabel: "Transformed & Cleaned Text",
+                metricsTitle: "SEO Metrics & Analytics",
+                statWords: "Words",
+                statChars: "Characters",
+                statReadTime: "Read Time",
+                statDensity: "Top Keyword",
+                faqHeading: "How to Use & FAQ (SEO Guide)",
+                howToUseTitle: "How to use this tool effectively?",
+                howToUseDesc: "Paste your article or marketing text into the input box. The tool will automatically clean extra spaces, generate a clean SEO-friendly slug, count words, and estimate reading time instantly.",
+                faqTitle: "Why are clean Slugs and text important for SEO?",
+                faqDesc: "Short, clean URLs free of special characters and spaces directly improve site indexing and help search engine crawlers understand your page content better, boosting your rankings.",
+                footerText: "All rights reserved © Autonomous Micro-Tools System",
+                sampleText: "Search engine optimization (SEO) is a fundamental pillar for any successful website. By writing professional clean content and using short understandable URLs, you can multiply your organic traffic with absolute ease."
             }
         };
 
         let currentLang = 'ar';
 
-        function updateLanguage() {
-            document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('lang-toggle').innerText = currentLang === 'ar' ? 'English' : 'العربية';
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.getElementById('htmlRoot');
+            html.setAttribute('lang', currentLang);
+            html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            html.className = currentLang === 'ar' ? 'bg-slate-950 text-slate-100 font-arabic min-h-screen flex flex-col selection:bg-sky-500 selection:text-white' : 'bg-slate-950 text-slate-100 font-english min-h-screen flex flex-col selection:bg-sky-500 selection:text-white';
             
+            document.getElementById('langText').innerText = currentLang === 'ar' ? 'English' : 'العربية';
+
+            // Update UI texts
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                el.innerText = i18n[currentLang][key];
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
             });
+
+            document.title = translations[currentLang].pageTitle;
         }
 
-        document.getElementById('lang-toggle').addEventListener('click', () => {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            updateLanguage();
-        });
+        function loadSample() {
+            document.getElementById('sourceText').value = translations[currentLang].sampleText;
+            processText();
+        }
 
-        function transform(type) {
-            const input = document.getElementById('input-text').value.trim();
-            const output = document.getElementById('output-text');
-            if (!input) return;
+        function clearText() {
+            document.getElementById('sourceText').value = '';
+            document.getElementById('processedOutput').value = '';
+            document.getElementById('slugOutput').value = '';
+            document.getElementById('wordCount').innerText = '0';
+            document.getElementById('charCount').innerText = '0';
+            document.getElementById('readTime').innerText = '0 د';
+            document.getElementById('topKeyword').innerText = '-';
+        }
 
-            let result = "";
+        function processText() {
+            const text = document.getElementById('sourceText').value;
+            
+            // Clean & Process for output
+            let cleaned = text.replace(/\s+/g, ' ').trim();
+            document.getElementById('processedOutput').value = cleaned;
 
-            switch(type) {
-                case 'slug':
-                    result = input.toLowerCase()
-                        .replace(/[^a-z0-9\u0600-\u06FF\s-]/g, '') // Keep alphanumeric + Arabic
-                        .replace(/\s+/g, '-') // Spaces to hyphens
-                        .replace(/-+/g, '-') // Remove double hyphens
-                        .replace(/^-+|-+$/g, ''); // Trim hyphens
-                    break;
-                case 'clean':
-                    result = input.replace(/\s+/g, ' ').replace(/[^\w\s\u0600-\u06FF]/g, '').trim();
-                    break;
-                case 'meta':
-                    const title = input.substring(0, 60);
-                    const desc = input.substring(0, 160);
-                    result = `<title>${title}</title>\n<meta name="description" content="${desc}">`;
-                    break;
-                case 'case':
-                    result = input.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-                    break;
+            // Generate Slug
+            let slug = cleaned.toLowerCase()
+                .replace(/[^\w\s-]/gi, '')
+                .trim()
+                .replace(/\s+/g, '-');
+            document.getElementById('slugOutput').value = slug;
+
+            // Metrics
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            const chars = text.length;
+            const readTimeMinutes = Math.ceil(words / 200); // 200 words per minute average
+
+            document.getElementById('wordCount').innerText = words;
+            document.getElementById('charCount').innerText = chars;
+            document.getElementById('readTime').innerText = readTimeMinutes + (currentLang === 'ar' ? ' د' : ' min');
+
+            // Top Keyword estimation (longest frequent word > 3 chars)
+            if (words > 0) {
+                const wordArray = text.toLowerCase().replace(/[^\w\u0600-\u06FF\s]/g, '').split(/\s+/);
+                const freq = {};
+                let maxWord = '-';
+                let maxCount = 0;
+                wordArray.forEach(w => {
+                    if (w.length > 3) {
+                        freq[w] = (freq[w] || 0) + 1;
+                        if (freq[w] > maxCount) {
+                            maxCount = freq[w];
+                            maxWord = w;
+                        }
+                    }
+                });
+                document.getElementById('topKeyword').innerText = maxWord !== '-' ? maxWord : (wordArray[0] || '-');
+            } else {
+                document.getElementById('topKeyword').innerText = '-';
             }
-            output.value = result;
         }
 
-        async function copyToClipboard() {
-            const output = document.getElementById('output-text');
-            const btnText = document.getElementById('copy-icon');
-            try {
-                await navigator.clipboard.writeText(output.value);
-                const originalIcon = btnText.innerText;
-                btnText.innerText = "✅";
-                setTimeout(() => btnText.innerText = originalIcon, 2000);
-            } catch (err) {
-                alert(i18n[currentLang].copy_error);
+        function transformText(type) {
+            let text = document.getElementById('sourceText').value;
+            if (!text) return;
+
+            if (type === 'cleanSpaces') {
+                text = text.replace(/\s+/g, ' ').trim();
+            } else if (type === 'removeDiacritics') {
+                text = text.replace(/[\u064B-\u065F]/g, '');
+            } else if (type === 'normalizeArabic') {
+                text = text.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+            } else if (type === 'upperCase') {
+                text = text.toUpperCase();
+            } else if (type === 'lowerCase') {
+                text = text.toLowerCase();
+            } else if (type === 'titleCase') {
+                text = text.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
             }
+
+            document.getElementById('sourceText').value = text;
+            processText();
         }
 
-        // Initialize
-        updateLanguage();
+        function copyToClipboard(elementId) {
+            const el = document.getElementById(elementId);
+            el.select();
+            navigator.clipboard.writeText(el.value);
+            
+            // Temporary visual feedback
+            const originalBg = el.style.borderColor;
+            el.style.borderColor = '#38bdf8';
+            setTimeout(() => {
+                el.style.borderColor = originalBg;
+            }, 400);
+        }
     </script>
 </body>
 
